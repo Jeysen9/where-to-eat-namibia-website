@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Where to Eat Namibia | Discover Windhoek's Best Restaurants</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cherry-red: #D2042D;
+            --cherry-dark: #8B0000;
+            --cherry-darker: #5A0000;
+            --cherry-light: #FF4D6D;
+            --cherry-lighter: #FF8FA3;
+            --cherry-bg: #1A0005;
+            --cherry-card: rgba(45, 0, 10, 0.85);
+            --cherry-card-light: rgba(61, 0, 16, 0.9);
+            --text-light: #FFE5EA;
+            --text-white: #FFFFFF;
+            --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.4);
+            --shadow-strong: 0 12px 36px rgba(0, 0, 0, 0.5);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-light);
+            background-color: var(--cherry-bg);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Background with food images */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                url('https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80'),
+                url('https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1981&q=80'),
+                url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1998&q=80'),
+                url('https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80'),
+                url('https://images.unsplash.com/photo-1578474849712-5d7dadd6d83d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: overlay;
+            background-color: rgba(26, 0, 5, 0.85);
+            z-index: -1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--cherry-red) 0%, var(--cherry-dark) 100%);
+            box-shadow: var(--shadow-strong);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-white);
+            text-decoration: none;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+            position: relative;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-white);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-links .active {
+            color: var(--text-white);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 85vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-white);
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--text-light);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .search-bar {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: var(--shadow-medium);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-bar button {
+            background: linear-gradient(135deg, var(--cherry-red) 0%, var(--cherry-dark) 100%);
+            color: var(--text-white);
+            border: none;
+            padding: 0 25px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-bar button:hover {
+            background: linear-gradient(135deg, var(--cherry-light) 0%, var(--cherry-red) 100%);
+            transform: scale(1.05);
+        }
+
+        /* Main Content Sections */
+        .content-section {
+            background: var(--cherry-card);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow-medium);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 0 0 2rem 0;
+            position: relative;
+            color: var(--text-white);
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--cherry-red), var(--cherry-light));
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        /* Trending Sections */
+        .trending-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 3rem;
+        }
+
+        .trending-card {
+            background: var(--cherry-card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-medium);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+
+        .trending-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .trending-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .trending-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .trending-content {
+            padding: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .trending-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .trending-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-white);
+        }
+
+        .trending-rating {
+            background: linear-gradient(135deg, var(--cherry-red) 0%, var(--cherry-dark) 100%);
+            color: var(--text-white);
+            padding: 5px 10px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .trending-cuisine {
+            color: var(--cherry-lighter);
+            margin-bottom: 10px;
+        }
+
+        .trending-price {
+            font-weight: 600;
+            color: var(--cherry-light);
+        }
+
+        /* Dishes Carousel */
+        .dishes-carousel {
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .dishes-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            gap: 20px;
+            padding: 10px 0;
+            scrollbar-width: none;
+        }
+
+        .dishes-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .dish-card {
+            min-width: 250px;
+            background: var(--cherry-card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-medium);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .dish-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .dish-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .dish-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .dish-content {
+            padding: 1rem;
+        }
+
+        .dish-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text-white);
+        }
+
+        .dish-restaurant {
+            color: var(--cherry-lighter);
+            font-size: 0.9rem;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--cherry-red) 0%, var(--cherry-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-medium);
+            cursor: pointer;
+            z-index: 10;
+            transition: var(--transition);
+            color: var(--text-white);
+        }
+
+        .carousel-nav:hover {
+            background: linear-gradient(135deg, var(--cherry-light) 0%, var(--cherry-red) 100%);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-nav.prev {
+            left: -20px;
+        }
+
+        .carousel-nav.next {
+            right: -20px;
+        }
+
+        /* Restaurant Listings */
+        .restaurant-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 3rem 0;
+        }
+
+        .restaurant-card {
+            background: var(--cherry-card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-medium);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+
+        .restaurant-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .restaurant-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .restaurant-card:hover .restaurant-img {
+            transform: scale(1.05);
+        }
+
+        .restaurant-content {
+            padding: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .restaurant-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .restaurant-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-white);
+        }
+
+        .restaurant-rating {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--cherry-red) 0%, var(--cherry-dark) 100%);
+            color: var(--text-white);
+            padding: 5px 10px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .restaurant-info {
+            margin-bottom: 15px;
+        }
+
+        .restaurant-cuisine {
+            color: var(--cherry-lighter);
+            margin-bottom: 5px;
+        }
+
+        .restaurant-description {
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        .restaurant-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--cherry-red) 0%, var(--cherry-dark) 100%);
+            color: var(--text-white);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--cherry-light) 0%, var(--cherry-red) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--cherry-light);
+            border: 1px solid var(--cherry-light);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 77, 109, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-large {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Footer & CTA */
+        .cta-section {
+            background: var(--cherry-card);
+            color: var(--text-white);
+            padding: 4rem 0;
+            text-align: center;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-medium);
+            margin: 3rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+        }
+
+        .cta-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-white);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--cherry-red) 0%, var(--cherry-dark) 100%);
+            color: var(--text-white);
+            padding: 12px 30px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .cta-button:hover {
+            background: linear-gradient(135deg, var(--cherry-light) 0%, var(--cherry-red) 100%);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-strong);
+        }
+
+        footer {
+            background: var(--cherry-darker);
+            color: var(--text-light);
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links li {
+            margin: 0 15px;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--cherry-light);
+        }
+
+        .copyright {
+            color: var(--cherry-lighter);
+            font-size: 0.9rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--cherry-card);
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            position: relative;
+            box-shadow: var(--shadow-strong);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--cherry-lighter);
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--cherry-light);
+        }
+
+        .modal h2 {
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: var(--text-white);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+            font-family: 'Poppins', sans-serif;
+            background: var(--cherry-card-light);
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--cherry-light);
+            outline: none;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        /* Request Section */
+        .request-section {
+            background: var(--cherry-card);
+            border-radius: var(--radius);
+            padding: 3rem 2rem;
+            margin: 3rem 0;
+            text-align: center;
+            box-shadow: var(--shadow-medium);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+        }
+
+        .request-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-white);
+        }
+
+        .request-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem 0;
+            }
+
+            .nav-links {
+                margin-top: 1rem;
+            }
+
+            .nav-links li {
+                margin: 0 10px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .trending-container, .restaurant-list {
+                grid-template-columns: 1fr;
+            }
+
+            .carousel-nav {
+                display: none;
+            }
+
+            .restaurant-actions {
+                flex-direction: column;
+            }
+
+            .request-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Where to Eat Namibia</a>
+                <ul class="nav-links">
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="listings.html">All Restaurants</a></li>
+                    <li><a href="meals.html">Browse Meals</a></li>
+                    <li><a href="#" id="about-link">About</a></li>
+                    <li><a href="#" id="contact-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Discover the Flavors of Windhoek</h1>
+            <p>Find the best restaurants, cafes, and eateries in Namibia's capital</p>
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search for restaurants, cuisine, or dishes...">
+                <button id="search-button"><i class="fas fa-search"></i></button>
+            </div>
+            <div style="margin-top: 2rem; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="listings.html" class="btn btn-primary btn-large">Browse All Restaurants</a>
+                <a href="meals.html" class="btn btn-outline btn-large">Explore Meals</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <main class="container">
+        <!-- Trending This Week -->
+        <section class="content-section" id="trending">
+            <h2 class="section-title">🔥 Trending This Week</h2>
+            <div class="trending-container">
+                <!-- Trending Restaurant 1 -->
+                <div class="trending-card">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Joe's Beerhouse">
+                    <div class="trending-content">
+                        <div class="trending-header">
+                            <div class="trending-name">Joe's Beerhouse</div>
+                            <div class="trending-rating">4.8 ★</div>
+                        </div>
+                        <div class="trending-cuisine">Namibian • German</div>
+                        <div class="trending-price">$$$</div>
+                        <p class="restaurant-description">Iconic restaurant known for its game meat and lively atmosphere. A must-visit for tourists and locals alike.</p>
+                    </div>
+                </div>
+                
+                <!-- Trending Restaurant 2 -->
+                <div class="trending-card">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&auto=format&fit=crop&w=2074&q=80" alt="The Stellenbosch">
+                    <div class="trending-content">
+                        <div class="trending-header">
+                            <div class="trending-name">The Stellenbosch</div>
+                            <div class="trending-rating">4.7 ★</div>
+                        </div>
+                        <div class="trending-cuisine">Wine Bar • Fine Dining</div>
+                        <div class="trending-price">$$$$</div>
+                        <p class="restaurant-description">Elegant wine bar and restaurant offering an extensive selection of South African wines and gourmet cuisine.</p>
+                    </div>
+                </div>
+                
+                <!-- Trending Restaurant 3 -->
+                <div class="trending-card">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80" alt="Leo's at the Castle">
+                    <div class="trending-content">
+                        <div class="trending-header">
+                            <div class="trending-name">Leo's at the Castle</div>
+                            <div class="trending-rating">4.9 ★</div>
+                        </div>
+                        <div class="trending-cuisine">Fine Dining • International</div>
+                        <div class="trending-price">$$$$</div>
+                        <p class="restaurant-description">Elegant dining with panoramic views of Windhoek from Heinitzburg Castle. Perfect for special occasions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trending Dishes Carousel -->
+        <section class="content-section">
+            <h2 class="section-title">Trending Dishes</h2>
+            <div class="dishes-carousel">
+                <div class="carousel-nav prev">
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+                <div class="dishes-container">
+                    <!-- Dish 1 - Fixed Kapana Platter -->
+                    <div class="dish-card">
+                        <img src="https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Kapana Platter">
+                        <div class="dish-content">
+                            <div class="dish-name">Kapana Platter</div>
+                            <div class="dish-restaurant">Single Quarters</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dish 2 -->
+                    <div class="dish-card">
+                        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80" alt="Oryx Steak">
+                        <div class="dish-content">
+                            <div class="dish-name">Oryx Steak</div>
+                            <div class="dish-restaurant">Joe's Beerhouse</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dish 3 -->
+                    <div class="dish-card">
+                        <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Apple Strudel">
+                        <div class="dish-content">
+                            <div class="dish-name">Apple Strudel</div>
+                            <div class="dish-restaurant">Café Schneider</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dish 4 -->
+                    <div class="dish-card">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1998&q=80" alt="Game Meat Burger">
+                        <div class="dish-content">
+                            <div class="dish-name">Game Meat Burger</div>
+                            <div class="dish-restaurant">The Gourmet</div>
+                        </div>
+                    </div>
+
+                    <!-- Dish 5 - Fixed Ocean Basket Dish -->
+                    <div class="dish-card">
+                        <img src="https://images.unsplash.com/photo-1578474849712-5d7dadd6d83d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Seafood Platter">
+                        <div class="dish-content">
+                            <div class="dish-name">Seafood Platter</div>
+                            <div class="dish-restaurant">Ocean Basket</div>
+                        </div>
+                    </div>
+
+                    <!-- Dish 6 - New Dish -->
+                    <div class="dish-card">
+                        <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Springbok Carpaccio">
+                        <div class="dish-content">
+                            <div class="dish-name">Springbok Carpaccio</div>
+                            <div class="dish-restaurant">Safari Court</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-nav next">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2 class="cta-title">Discover All Restaurants in Windhoek</h2>
+            <p>Browse our complete directory of 40+ restaurants, cafes, and eateries</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem;">
+                <a href="listings.html" class="cta-button">View All Restaurants</a>
+                <a href="meals.html" class="cta-button" style="background: var(--cherry-light);">Explore Meals</a>
+            </div>
+        </section>
+
+        <!-- Request Section -->
+        <section class="request-section">
+            <h2 class="request-title">Can't Find What You're Looking For?</h2>
+            <p>Help us improve our directory by submitting a request</p>
+            <div class="request-buttons">
+                <button class="btn btn-primary btn-large" id="submit-meal-btn">Submit a Meal for a Restaurant</button>
+                <button class="btn btn-outline btn-large" id="request-restaurant-btn">Request a New Restaurant</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <a href="#" class="footer-logo">Where to Eat Namibia</a>
+                <ul class="footer-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="listings.html">All Restaurants</a></li>
+                    <li><a href="meals.html">Browse Meals</a></li>
+                    <li><a href="#" id="about-link-footer">About</a></li>
+                    <li><a href="#" id="contact-link-footer">Contact</a></li>
+                </ul>
+                <p class="copyright">© 2023 Where to Eat Namibia. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Submit Restaurant Modal -->
+    <div class="modal" id="submit-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Submit a Restaurant</h2>
+            <form id="restaurant-form">
+                <div class="form-group">
+                    <label for="restaurant-name">Restaurant Name</label>
+                    <input type="text" id="restaurant-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="restaurant-cuisine">Cuisine Type</label>
+                    <select id="restaurant-cuisine" required>
+                        <option value="">Select Cuisine</option>
+                        <option value="namibian">Namibian</option>
+                        <option value="german">German</option>
+                        <option value="portuguese">Portuguese</option>
+                        <option value="italian">Italian</option>
+                        <option value="asian">Asian</option>
+                        <option value="vegan">Vegan/Vegetarian</option>
+                        <option value="international">International</option>
+                        <option value="fusion">Fusion</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="restaurant-location">Location</label>
+                    <input type="text" id="restaurant-location" required>
+                </div>
+                <div class="form-group">
+                    <label for="restaurant-website">Website (optional)</label>
+                    <input type="url" id="restaurant-website">
+                </div>
+                <div class="form-group">
+                    <label for="restaurant-description">Description</label>
+                    <textarea id="restaurant-description" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Restaurant</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Submit Meal Modal -->
+    <div class="modal" id="submit-meal-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Submit a Meal</h2>
+            <form id="meal-form">
+                <div class="form-group">
+                    <label for="meal-name">Meal Name</label>
+                    <input type="text" id="meal-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="meal-restaurant">Restaurant</label>
+                    <select id="meal-restaurant" required>
+                        <option value="">Select Restaurant</option>
+                        <option value="joes-beerhouse">Joe's Beerhouse</option>
+                        <option value="leos-castle">Leo's at the Castle</option>
+                        <option value="nice-restaurant">NICE Restaurant</option>
+                        <option value="the-gourmet">The Gourmet</option>
+                        <option value="ocean-basket">Ocean Basket</option>
+                        <option value="the-stellenbosch">The Stellenbosch</option>
+                        <option value="la-marmite">La Marmite</option>
+                        <option value="the-rooftop">The Rooftop</option>
+                        <option value="cafe-schneider">Café Schneider</option>
+                        <option value="safari-court">Safari Court</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="meal-price">Price (N$)</label>
+                    <input type="number" id="meal-price" required>
+                </div>
+                <div class="form-group">
+                    <label for="meal-description">Description</label>
+                    <textarea id="meal-description" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="meal-image">Image URL (optional)</label>
+                    <input type="url" id="meal-image">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Meal</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div class="modal" id="about-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>About Where to Eat Namibia</h2>
+            <p>Where to Eat Namibia is the definitive guide to restaurants, cafes, and eateries in Windhoek, Namibia. Our platform empowers users to discover, search, filter, and review dining establishments while featuring dynamic "Trending" sections.</p>
+            <p>We're passionate about connecting food enthusiasts with the best culinary experiences in Windhoek. Whether you're a local looking for new dining experiences or a tourist seeking authentic Namibian cuisine, we've got you covered.</p>
+            <p>Our mission is to support local restaurants while helping diners make informed decisions about where to eat.</p>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div class="modal" id="contact-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Contact Us</h2>
+            <form id="contact-form">
+                <div class="form-group">
+                    <label for="contact-name">Your Name</label>
+                    <input type="text" id="contact-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact-email">Your Email</label>
+                    <input type="email" id="contact-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact-message">Message</label>
+                    <textarea id="contact-message" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Carousel functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const carousel = document.querySelector('.dishes-container');
+            const prevBtn = document.querySelector('.carousel-nav.prev');
+            const nextBtn = document.querySelector('.carousel-nav.next');
+            
+            if (prevBtn && nextBtn && carousel) {
+                prevBtn.addEventListener('click', () => {
+                    carousel.scrollBy({ left: -250, behavior: 'smooth' });
+                });
+                
+                nextBtn.addEventListener('click', () => {
+                    carousel.scrollBy({ left: 250, behavior: 'smooth' });
+                });
+            }
+            
+            // Search functionality - redirects to listings page
+            const searchInput = document.querySelector('.search-bar input');
+            const searchButton = document.querySelector('.search-bar button');
+            
+            if (searchButton) {
+                searchButton.addEventListener('click', performSearch);
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        performSearch();
+                    }
+                });
+            }
+            
+            function performSearch() {
+                const query = searchInput.value.trim();
+                if (query) {
+                    // Redirect to listings page with search query
+                    window.location.href = `listings.html?search=${encodeURIComponent(query)}`;
+                } else {
+                    // If no query, just go to listings page
+                    window.location.href = 'listings.html';
+                }
+            }
+
+            // Modal functionality
+            const submitModal = document.getElementById('submit-modal');
+            const submitMealModal = document.getElementById('submit-meal-modal');
+            const aboutModal = document.getElementById('about-modal');
+            const contactModal = document.getElementById('contact-modal');
+            const submitMealButton = document.getElementById('submit-meal-btn');
+            const requestRestaurantButton = document.getElementById('request-restaurant-btn');
+            const aboutLinks = document.querySelectorAll('#about-link, #about-link-footer');
+            const contactLinks = document.querySelectorAll('#contact-link, #contact-link-footer');
+            const closeButtons = document.querySelectorAll('.close-modal');
+
+            // Open modals
+            requestRestaurantButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                submitModal.style.display = 'flex';
+            });
+
+            submitMealButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                submitMealModal.style.display = 'flex';
+            });
+
+            aboutLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    aboutModal.style.display = 'flex';
+                });
+            });
+
+            contactLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    contactModal.style.display = 'flex';
+                });
+            });
+
+            // Close modals
+            closeButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    submitModal.style.display = 'none';
+                    submitMealModal.style.display = 'none';
+                    aboutModal.style.display = 'none';
+                    contactModal.style.display = 'none';
+                });
+            });
+
+            // Close modal when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === submitModal) {
+                    submitModal.style.display = 'none';
+                }
+                if (e.target === submitMealModal) {
+                    submitMealModal.style.display = 'none';
+                }
+                if (e.target === aboutModal) {
+                    aboutModal.style.display = 'none';
+                }
+                if (e.target === contactModal) {
+                    contactModal.style.display = 'none';
+                }
+            });
+
+            // Form submissions
+            document.getElementById('restaurant-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for submitting a restaurant! We will review it and add it to our directory soon.');
+                submitModal.style.display = 'none';
+                e.target.reset();
+            });
+
+            document.getElementById('meal-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for submitting a meal! We will review it and add it to our directory soon.');
+                submitMealModal.style.display = 'none';
+                e.target.reset();
+            });
+
+            document.getElementById('contact-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for your message! We will get back to you soon.');
+                contactModal.style.display = 'none';
+                e.target.reset();
+            });
+
+            // Add submit restaurant button to footer
+            const footerLinks = document.querySelector('.footer-links');
+            const submitRestaurantItem = document.createElement('li');
+            submitRestaurantItem.innerHTML = '<a href="#" id="submit-restaurant-footer">Submit Restaurant</a>';
+            footerLinks.appendChild(submitRestaurantItem);
+            
+            document.getElementById('submit-restaurant-footer').addEventListener('click', (e) => {
+                e.preventDefault();
+                submitModal.style.display = 'flex';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Meals | Where to Eat Namibia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cherry-red: #D2042D;
+            --cherry-dark: #8B0000;
+            --cherry-darker: #5A0000;
+            --cherry-light: #FF4D6D;
+            --cherry-lighter: #FF8FA3;
+            --cherry-bg: #1A0005;
+            --cherry-card: rgba(45, 0, 10, 0.85);
+            --cherry-card-light: rgba(61, 0, 16, 0.9);
+            --text-light: #FFE5EA;
+            --text-white: #FFFFFF;
+            --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.4);
+            --shadow-strong: 0 12px 36px rgba(0, 0, 0, 0.5);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-light);
+            background-color: var(--cherry-bg);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Background with different food images for meals page */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                url('https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2065&q=80'),
+                url('https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1980&q=80'),
+                url('https://images.unsplash.com/photo-1565299585323-38174c13fae8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80'),
+                url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80'),
+                url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: overlay;
+            background-color: rgba(26, 0, 5, 0.85);
+            z-index: -1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--cherry-red) 0%, var(--cherry-dark) 100%);
+            box-shadow: var(--shadow-strong);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-white);
+            text-decoration: none;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+            position: relative;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-white);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-links .active {
+            color: var(--text-white);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 40vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--text-white);
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--text-light);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Filter Section */
+        .filters {
+            background: var(--cherry-card);
+            padding: 1.5rem 0;
+            box-shadow: var(--shadow-soft);
+            border-radius: var(--radius);
+            margin: -40px auto 30px;
+            position: relative;
+            z-index: 10;
+            max-width: 95%;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .filter-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .filter-group label {
+            margin-right: 10px;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .filter-group select {
+            padding: 8px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+            background: var(--cherry-card-light);
+            color: var(--text-light);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .filter-group select:focus {
+            border-color: var(--cherry-light);
+        }
+
+        /* Main Content Sections */
+        .content-section {
+            background: var(--cherry-card);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow-medium);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 0 0 2rem 0;
+            position: relative;
+            color: var(--text-white);
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--cherry-red), var(--cherry-light));
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        /* Meals Grid */
+        .meals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 3rem 0;
+        }
+
+        .meal-card {
+            background: var(--cherry-card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-medium);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+
+        .meal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .meal-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .meal-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .meal-content {
+            padding: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .meal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .meal-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-white);
+        }
+
+        .meal-price {
+            background: linear-gradient(135deg, var(--cherry-red) 0%, var(--cherry-dark) 100%);
+            color: var(--text-white);
+            padding: 5px 10px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .meal-restaurant {
+            color: var(--cherry-lighter);
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .meal-description {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .meal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--cherry-red) 0%, var(--cherry-dark) 100%);
+            color: var(--text-white);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--cherry-light) 0%, var(--cherry-red) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--cherry-light);
+            border: 1px solid var(--cherry-light);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 77, 109, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--cherry-darker);
+            color: var(--text-light);
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links li {
+            margin: 0 15px;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--cherry-light);
+        }
+
+        .copyright {
+            color: var(--cherry-lighter);
+            font-size: 0.9rem;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--cherry-red) 0%, var(--cherry-dark) 100%);
+            color: var(--text-white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-medium);
+            cursor: pointer;
+            z-index: 99;
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: linear-gradient(135deg, var(--cherry-light) 0%, var(--cherry-red) 100%);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem 0;
+            }
+
+            .nav-links {
+                margin-top: 1rem;
+            }
+
+            .nav-links li {
+                margin: 0 10px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .filter-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .filter-group {
+                margin-bottom: 10px;
+            }
+
+            .meals-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .meal-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                height: 50vh;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .meals-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">Where to Eat Namibia</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="listings.html">All Restaurants</a></li>
+                    <li><a href="meals.html" class="active">Browse Meals</a></li>
+                    <li><a href="#" id="about-link">About</a></li>
+                    <li><a href="#" id="contact-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Discover Amazing Meals</h1>
+            <p>Browse our collection of 80+ delicious dishes from Windhoek's best restaurants</p>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="container">
+        <div class="filters">
+            <div class="filter-container">
+                <div class="filter-group">
+                    <label for="meal-type">Meal Type:</label>
+                    <select id="meal-type">
+                        <option value="">All Meal Types</option>
+                        <option value="breakfast">Breakfast</option>
+                        <option value="lunch">Lunch</option>
+                        <option value="dinner">Dinner</option>
+                        <option value="appetizer">Appetizer</option>
+                        <option value="dessert">Dessert</option>
+                        <option value="snack">Snack</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="cuisine">Cuisine:</label>
+                    <select id="cuisine">
+                        <option value="">All Cuisines</option>
+                        <option value="namibian">Namibian</option>
+                        <option value="german">German</option>
+                        <option value="portuguese">Portuguese</option>
+                        <option value="italian">Italian</option>
+                        <option value="asian">Asian</option>
+                        <option value="vegan">Vegan/Vegetarian</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="price">Price Range:</label>
+                    <select id="price">
+                        <option value="">Any Price</option>
+                        <option value="$">$ (Under N$100)</option>
+                        <option value="$$">$$ (N$100 - N$250)</option>
+                        <option value="$$$">$$$ (N$250 - N$500)</option>
+                        <option value="$$$$">$$$$ (Over N$500)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <main class="container">
+        <!-- Meals Grid -->
+        <section class="content-section" id="meals">
+            <h2 class="section-title">All Meals (80+)</h2>
+            <div class="meals-grid" id="meals-container">
+                <!-- Meals will be populated by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <a href="index.html" class="footer-logo">Where to Eat Namibia</a>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="listings.html">All Restaurants</a></li>
+                    <li><a href="meals.html">Browse Meals</a></li>
+                    <li><a href="#" id="about-link-footer">About</a></li>
+                    <li><a href="#" id="contact-link-footer">Contact</a></li>
+                </ul>
+                <p class="copyright">© 2023 Where to Eat Namibia. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script>
+        // Meal data - 80+ meals from different restaurants
+        const meals = [
+            {
+                id: 1,
+                name: "Oryx Steak",
+                restaurant: "Joe's Beerhouse",
+                restaurantId: 1,
+                price: "N$ 320",
+                description: "Premium oryx steak grilled to perfection, served with roasted vegetables and potato wedges.",
+                image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80",
+                type: "dinner",
+                cuisine: "namibian"
+            },
+            {
+                id: 2,
+                name: "Kapana Platter",
+                restaurant: "Single Quarters",
+                restaurantId: 11,
+                price: "N$ 150",
+                description: "Traditional Namibian street food - grilled meat served with spicy sauce and bread.",
+                image: "https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+                type: "lunch",
+                cuisine: "namibian"
+            },
+            {
+                id: 3,
+                name: "Apple Strudel",
+                restaurant: "Café Schneider",
+                restaurantId: 9,
+                price: "N$ 85",
+                description: "Traditional German apple strudel with vanilla sauce and powdered sugar.",
+                image: "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "dessert",
+                cuisine: "german"
+            },
+            {
+                id: 4,
+                name: "Game Meat Burger",
+                restaurant: "The Gourmet",
+                restaurantId: 4,
+                price: "N$ 180",
+                description: "Juicy burger made with mixed game meats, served with sweet potato fries.",
+                image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1998&q=80",
+                type: "lunch",
+                cuisine: "namibian"
+            },
+            {
+                id: 5,
+                name: "Seafood Platter",
+                restaurant: "Ocean Basket",
+                restaurantId: 5,
+                price: "N$ 450",
+                description: "Fresh selection of grilled fish, calamari, prawns and mussels with lemon butter sauce.",
+                image: "https://images.unsplash.com/photo-1578474849712-5d7dadd6d83d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "dinner",
+                cuisine: "international"
+            },
+            {
+                id: 6,
+                name: "Springbok Carpaccio",
+                restaurant: "Safari Court",
+                restaurantId: 10,
+                price: "N$ 120",
+                description: "Thinly sliced springbok meat with olive oil, capers and parmesan shavings.",
+                image: "https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80",
+                type: "appetizer",
+                cuisine: "namibian"
+            },
+            {
+                id: 7,
+                name: "Portuguese Peri-Peri Chicken",
+                restaurant: "Lisboa Restaurant",
+                restaurantId: 12,
+                price: "N$ 220",
+                description: "Half chicken marinated in spicy peri-peri sauce, served with Portuguese rice.",
+                image: "https://images.unsplash.com/photo-1559715745-e1b33a271c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80",
+                type: "dinner",
+                cuisine: "portuguese"
+            },
+            {
+                id: 8,
+                name: "Wiener Schnitzel",
+                restaurant: "Gathemann Restaurant",
+                restaurantId: 14,
+                price: "N$ 190",
+                description: "Traditional Austrian veal schnitzel with potato salad and lingonberry jam.",
+                image: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?ixlib=rb-4.0.3&auto=format&fit=crop&w=2072&q=80",
+                type: "dinner",
+                cuisine: "german"
+            },
+            {
+                id: 9,
+                name: "Full English Breakfast",
+                restaurant: "Klein Windhoek Guesthouse",
+                restaurantId: 16,
+                price: "N$ 145",
+                description: "Eggs, bacon, sausage, baked beans, mushrooms, tomatoes and toast.",
+                image: "https://images.unsplash.com/photo-1551782450-17144efb9c50?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80",
+                type: "breakfast",
+                cuisine: "international"
+            },
+            {
+                id: 10,
+                name: "Beef Bobotie",
+                restaurant: "The Stellenbosch",
+                restaurantId: 6,
+                price: "N$ 175",
+                description: "Traditional South African dish with spiced minced beef and egg topping.",
+                image: "https://images.unsplash.com/photo-1563379091339-03246963d96c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "dinner",
+                cuisine: "international"
+            },
+            {
+                id: 11,
+                name: "Margherita Pizza",
+                restaurant: "Bella Italia",
+                restaurantId: 24,
+                price: "N$ 160",
+                description: "Classic pizza with tomato sauce, fresh mozzarella and basil leaves.",
+                image: "https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80",
+                type: "lunch",
+                cuisine: "italian"
+            },
+            {
+                id: 12,
+                name: "Butter Chicken",
+                restaurant: "The Spice Route",
+                restaurantId: 25,
+                price: "N$ 195",
+                description: "Tender chicken in rich tomato and butter sauce, served with basmati rice.",
+                image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "dinner",
+                cuisine: "asian"
+            },
+            {
+                id: 13,
+                name: "Vegan Buddha Bowl",
+                restaurant: "NICE Restaurant",
+                restaurantId: 3,
+                price: "N$ 130",
+                description: "Quinoa, roasted vegetables, avocado and tahini dressing.",
+                image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "lunch",
+                cuisine: "vegan"
+            },
+            {
+                id: 14,
+                name: "Grilled Oysters",
+                restaurant: "The Oyster Bar",
+                restaurantId: 28,
+                price: "N$ 280",
+                description: "Fresh oysters grilled with garlic butter and parmesan cheese.",
+                image: "https://images.unsplash.com/photo-1584276433287-72354d9112e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "appetizer",
+                cuisine: "international"
+            },
+            {
+                id: 15,
+                name: "Croissant Breakfast",
+                restaurant: "Cafe Paris",
+                restaurantId: 22,
+                price: "N$ 95",
+                description: "Fresh croissant with butter, jam and coffee.",
+                image: "https://images.unsplash.com/photo-1555507036-ab794f27d2e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "breakfast",
+                cuisine: "french"
+            },
+            {
+                id: 16,
+                name: "Sushi Platter",
+                restaurant: "The Sushi Bar",
+                restaurantId: 34,
+                price: "N$ 350",
+                description: "Assorted sushi and sashimi with wasabi and soy sauce.",
+                image: "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "dinner",
+                cuisine: "asian"
+            },
+            {
+                id: 17,
+                name: "Lamb Curry",
+                restaurant: "The Curry House",
+                restaurantId: 35,
+                price: "N$ 210",
+                description: "Tender lamb in aromatic curry sauce with naan bread.",
+                image: "https://images.unsplash.com/photo-1585937421612-70ca5d2d5c51?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "dinner",
+                cuisine: "asian"
+            },
+            {
+                id: 18,
+                name: "Cheeseburger",
+                restaurant: "The Bush Pub",
+                restaurantId: 15,
+                price: "N$ 120",
+                description: "Classic beef burger with cheese, lettuce, tomato and fries.",
+                image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1998&q=80",
+                type: "lunch",
+                cuisine: "international"
+            },
+            {
+                id: 19,
+                name: "Chocolate Fondant",
+                restaurant: "D'Vine Restaurant",
+                restaurantId: 18,
+                price: "N$ 90",
+                description: "Warm chocolate cake with molten center and vanilla ice cream.",
+                image: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80",
+                type: "dessert",
+                cuisine: "international"
+            },
+            {
+                id: 20,
+                name: "Greek Salad",
+                restaurant: "Mediterraneo",
+                restaurantId: 30,
+                price: "N$ 110",
+                description: "Fresh tomatoes, cucumbers, olives, feta cheese and olive oil.",
+                image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?ixlib=rb-4.0.3&auto=format&fit=crop&w=2074&q=80",
+                type: "lunch",
+                cuisine: "mediterranean"
+            },
+            // NEW MEALS START HERE (21-80)
+            {
+                id: 21,
+                name: "Sinigang na Baboy",
+                restaurant: "Joe's Beerhouse",
+                restaurantId: 1,
+                price: "N$ 185",
+                description: "A savory and sour Filipino soup made with pork and tamarind, served over rice. A classic comfort food.",
+                image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80",
+                type: "dinner",
+                cuisine: "filipino"
+            },
+            {
+                id: 22,
+                name: "Tibetan Vegetable Momos",
+                restaurant: "NICE Restaurant",
+                restaurantId: 3,
+                price: "N$ 95",
+                description: "Steamed dumplings from the Himalayas filled with fresh vegetables, served with a sesame tomato chutney.",
+                image: "https://images.unsplash.com/photo-1559315745-e1b33a271c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80",
+                type: "lunch",
+                cuisine: "tibetan"
+            },
+            {
+                id: 23,
+                name: "Nanaimo Bars",
+                restaurant: "The Garden Cafe",
+                restaurantId: 20,
+                price: "N$ 75",
+                description: "A classic Canadian no-bake dessert bar with a crumb base, custard icing middle, and a chocolate top.",
+                image: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80",
+                type: "dessert",
+                cuisine: "canadian"
+            },
+            {
+                id: 24,
+                name: "Khao Poon",
+                restaurant: "The Spice Route",
+                restaurantId: 25,
+                price: "N$ 150",
+                description: "A spicy and aromatic Lao rice noodle soup, often made with chicken, fish, or pork and fresh herbs.",
+                image: "https://images.unsplash.com/photo-1563379091339-03246963d96c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "dinner",
+                cuisine: "laotian"
+            },
+            {
+                id: 25,
+                name: "Pork Chile With Nopales",
+                restaurant: "Namibia Grill",
+                restaurantId: 29,
+                price: "N$ 170",
+                description: "A flavorful Mexican-inspired dish combining spicy pork with tender nopales (cactus).",
+                image: "https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2080&q=80",
+                type: "dinner",
+                cuisine: "mexican"
+            },
+            {
+                id: 26,
+                name: "Arroz con Gandules",
+                restaurant: "Lisboa Restaurant",
+                restaurantId: 12,
+                price: "N$ 160",
+                description: "A classic Puerto Rican rice dish with pigeon peas, cooked with sofrito and savory spices.",
+                image: "https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&auto=format&fit=crop&w=2074&q=80",
+                type: "lunch",
+                cuisine: "puerto rican"
+            },
+            {
+                id: 27,
+                name: "Pani Puri",
+                restaurant: "The Spice Route",
+                restaurantId: 25,
+                price: "N$ 80",
+                description: "A popular Indian street food: crispy hollow puris filled with spiced potatoes and tangy tamarind water.",
+                image: "https://images.unsplash.com/photo-1584276433287-72354d9112e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "snack",
+                cuisine: "indian"
+            },
+            {
+                id: 28,
+                name: "Chicken Soup with Matzo Balls",
+                restaurant: "Cafe Central",
+                restaurantId: 27,
+                price: "N$ 110",
+                description: "A traditional Ashkenazi Jewish comfort food, featuring fluffy matzo balls in a clear chicken broth.",
+                image: "https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80",
+                type: "lunch",
+                cuisine: "jewish"
+            },
+            {
+                id: 29,
+                name: "Lok Lak",
+                restaurant: "The Rooftop",
+                restaurantId: 8,
+                price: "N$ 210",
+                description: "A Cambodian stir-fry of marinated beef, served with fresh onions, tomatoes, lettuce, and a fried egg over rice.",
+                image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1998&q=80",
+                type: "dinner",
+                cuisine: "cambodian"
+            },
+            {
+                id: 30,
+                name: "Venezuelan Arepas",
+                restaurant: "Mediterraneo",
+                restaurantId: 30,
+                price: "N$ 120",
+                description: "Grilled cornmeal cakes stuffed with your choice of fillings like beef, chicken, cheese, black beans, and avocado.",
+                image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "lunch",
+                cuisine: "venezuelan"
+            },
+            {
+                id: 31,
+                name: "Norwegian Lefse",
+                restaurant: "Cafe Mozart",
+                restaurantId: 33,
+                price: "N$ 90",
+                description: "A traditional Norwegian soft potato flatbread, similar to a tortilla, often served with butter and sugar.",
+                image: "https://images.unsplash.com/photo-1555507036-ab794f27d2e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "snack",
+                cuisine: "norwegian"
+            },
+            {
+                id: 32,
+                name: "Okroshka",
+                restaurant: "The Vineyard",
+                restaurantId: 13,
+                price: "N$ 130",
+                description: "A refreshing Russian cold soup made with kvass or buttermilk, chopped vegetables, eggs, and potatoes.",
+                image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "lunch",
+                cuisine: "russian"
+            },
+            {
+                id: 33,
+                name: "Bangers and Mash",
+                restaurant: "The Tavern",
+                restaurantId: 38,
+                price: "N$ 150",
+                description: "A British and Irish pub classic of savory sausages ('bangers') served on a bed of creamy mashed potatoes.",
+                image: "https://images.unsplash.com/photo-1551782450-17144efb9c50?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80",
+                type: "dinner",
+                cuisine: "irish"
+            },
+            {
+                id: 34,
+                name: "Ham Hocks and Beans",
+                restaurant: "The Bush Pub",
+                restaurantId: 15,
+                price: "N$ 140",
+                description: "A hearty Southern American staple of pinto beans slow-cooked with ham hocks, roasted chiles, and onions.",
+                image: "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "dinner",
+                cuisine: "southern"
+            },
+            {
+                id: 35,
+                name: "Olivier Salad",
+                restaurant: "Cafe Central",
+                restaurantId: 27,
+                price: "N$ 100",
+                description: "A traditional Russian potato salad, also known as Stolichny, made with diced vegetables, eggs, and meat in a creamy dressing.",
+                image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?ixlib=rb-4.0.3&auto=format&fit=crop&w=2074&q=80",
+                type: "lunch",
+                cuisine: "russian"
+            },
+            {
+                id: 36,
+                name: "Matzo Brei",
+                restaurant: "Cafe Central",
+                restaurantId: 27,
+                price: "N$ 85",
+                description: "A simple Ashkenazi Jewish dish of matzo fried with eggs, often enjoyed as a breakfast or brunch.",
+                image: "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "breakfast",
+                cuisine: "jewish"
+            },
+            {
+                id: 37,
+                name: "Kannada Huli",
+                restaurant: "The Curry House",
+                restaurantId: 35,
+                price: "N$ 145",
+                description: "A spicy and sour vegetable and lentil soup from South Karnataka, India, typically served with rice.",
+                image: "https://images.unsplash.com/photo-1585937421612-70ca5d2d5c51?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "dinner",
+                cuisine: "indian"
+            },
+            {
+                id: 38,
+                name: "Sopa de Fideo",
+                restaurant: "Namibia Grill",
+                restaurantId: 29,
+                price: "N$ 110",
+                description: "A comforting Mexican noodle soup, often made with a tomato-based broth and thin vermicelli pasta.",
+                image: "https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "lunch",
+                cuisine: "mexican"
+            },
+            {
+                id: 39,
+                name: "Romanian Papanasi",
+                restaurant: "The Pasta Factory",
+                restaurantId: 40,
+                price: "N$ 95",
+                description: "Delicious Romanian fried cheese doughnuts, often drizzled with melted butter and jam or sour cream.",
+                image: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=1980&q=80",
+                type: "dessert",
+                cuisine: "romanian"
+            },
+            {
+                id: 40,
+                name: "Trini Chicken Pelau",
+                restaurant: "The Rooftop",
+                restaurantId: 8,
+                price: "N$ 220",
+                description: "A beloved Trinidadian one-pot dish of chicken, rice, and pigeon peas caramelized with sugar and cooked in coconut milk.",
+                image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1981&q=80",
+                type: "dinner",
+                cuisine: "trinidadian"
+            },
+            {
+                id: 41,
+                name: "Colcannon Potatoes",
+                restaurant: "The Tavern",
+                restaurantId: 38,
+                price: "N$ 115",
+                description: "A traditional Irish dish of mashed potatoes with kale or cabbage, mixed with spring onions and butter.",
+                image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "lunch",
+                cuisine: "irish"
+            },
+            {
+                id: 42,
+                name: "Apfelkuchen",
+                restaurant: "Cafe Schneider",
+                restaurantId: 9,
+                price: "N$ 125",
+                description: "A traditional German apple cake, a family recipe passed down for generations, perfect with coffee.",
+                image: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80",
+                type: "dessert",
+                cuisine: "german"
+            },
+            {
+                id: 43,
+                name: "Aebleskiver",
+                restaurant: "The Garden Cafe",
+                restaurantId: 20,
+                price: "N$ 105",
+                description: "Traditional Danish spherical pancake balls, a popular treat sold in bakeries and street markets.",
+                image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=2065&q=80",
+                type: "breakfast",
+                cuisine: "danish"
+            },
+            {
+                id: 44,
+                name: "Cassoulet",
+                restaurant: "La Marmite",
+                restaurantId: 7,
+                price: "N$ 250",
+                description: "A rich, slow-cooked French casserole containing meat and white beans, a hearty classic from Toulouse.",
+                image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2080&q=80",
+                type: "dinner",
+                cuisine: "french"
+            },
+            {
+                id: 45,
+                name: "Finnish Salmon and Dill Pie",
+                restaurant: "The Fisherman's Wharf",
+                restaurantId: 23,
+                price: "N$ 280",
+                description: "A savory pie from Finland with a creamy filling of fresh salmon and dill, a true family recipe.",
+                image: "https://images.unsplash.com/photo-1578474849712-5d7dadd6d83d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "dinner",
+                cuisine: "finnish"
+            },
+            {
+                id: 46,
+                name: "Crispy Norwegian Bows",
+                restaurant: "Cafe Mozart",
+                restaurantId: 33,
+                price: "N$ 70",
+                description: "Delicate, crispy Norwegian bow-shaped cookies, a simple and delightful treat dusted with sugar.",
+                image: "https://images.unsplash.com/photo-1559315745-e1b33a271c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80",
+                type: "dessert",
+                cuisine: "norwegian"
+            },
+            {
+                id: 47,
+                name: "Swedish Meatballs",
+                restaurant: "Alte Brücke",
+                restaurantId: 17,
+                price: "N$ 195",
+                description: "Famous Swedish meatballs in a rich, creamy gravy, traditionally served with lingonberry jam and egg noodles.",
+                image: "https://images.unsplash.com/photo-1563379091339-03246963d96c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "dinner",
+                cuisine: "swedish"
+            },
+            {
+                id: 48,
+                name: "Dutch Letters",
+                restaurant: "The Pasta Factory",
+                restaurantId: 40,
+                price: "N$ 88",
+                description: "S-shaped Dutch pastries with a flaky crust, filled with almond paste and topped with crunchy sugar.",
+                image: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=1980&q=80",
+                type: "dessert",
+                cuisine: "dutch"
+            },
+            {
+                id: 49,
+                name: "Mango & Prawn Salad",
+                restaurant: "Ocean Basket",
+                restaurantId: 5,
+                price: "N$ 240",
+                description: "A refreshing Australian summer salad combining ripe mango, fresh prawns, and avocado with a zesty dressing.",
+                image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2080&q=80",
+                type: "lunch",
+                cuisine: "australian"
+            },
+            {
+                id: 50,
+                name: "Roast Lamb & Vegemite Damper",
+                restaurant: "Safari Court",
+                restaurantId: 10,
+                price: "N$ 320",
+                description: "An Australian classic: tender roast leg of lamb served with homemade damper bread flavored with Vegemite.",
+                image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80",
+                type: "dinner",
+                cuisine: "australian"
+            },
+            {
+                id: 51,
+                name: "Meat Pie Floater",
+                restaurant: "Steakhouse 1900",
+                restaurantId: 21,
+                price: "N$ 135",
+                description: "An iconic Australian dish consisting of a meat pie served upside down in a bowl of thick pea soup.",
+                image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1998&q=80",
+                type: "lunch",
+                cuisine: "australian"
+            },
+            {
+                id: 52,
+                name: "Chicken Adobo",
+                restaurant: "Joe's Beerhouse",
+                restaurantId: 1,
+                price: "N$ 175",
+                description: "The Philippines' national dish - chicken marinated in vinegar, soy sauce, garlic, and black peppercorns.",
+                image: "https://images.unsplash.com/photo-1559715745-e1b33a271c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80",
+                type: "dinner",
+                cuisine: "filipino"
+            },
+            {
+                id: 53,
+                name: "Bibimbap",
+                restaurant: "The Sushi Bar",
+                restaurantId: 34,
+                price: "N$ 190",
+                description: "A colorful Korean rice bowl topped with assorted vegetables, beef, a fried egg, and gochujang sauce.",
+                image: "https://images.unsplash.com/photo-1563379091339-03246963d96c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "lunch",
+                cuisine: "korean"
+            },
+            {
+                id: 54,
+                name: "Poutine",
+                restaurant: "The Bush Pub",
+                restaurantId: 15,
+                price: "N$ 140",
+                description: "A Canadian classic of crispy fries topped with cheese curds and rich gravy.",
+                image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1998&q=80",
+                type: "snack",
+                cuisine: "canadian"
+            },
+            {
+                id: 55,
+                name: "Feijoada",
+                restaurant: "Lisboa Restaurant",
+                restaurantId: 12,
+                price: "N$ 210",
+                description: "Brazil's national dish - a hearty black bean stew with pork and beef, served with rice and orange slices.",
+                image: "https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&auto=format&fit=crop&w=2074&q=80",
+                type: "dinner",
+                cuisine: "brazilian"
+            },
+            {
+                id: 56,
+                name: "Shakshuka",
+                restaurant: "Mediterraneo",
+                restaurantId: 30,
+                price: "N$ 120",
+                description: "A Middle Eastern dish of eggs poached in a spicy tomato and pepper sauce, perfect for breakfast or brunch.",
+                image: "https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+                type: "breakfast",
+                cuisine: "middle eastern"
+            },
+            {
+                id: 57,
+                name: "Bunny Chow",
+                restaurant: "The Stellenbosch",
+                restaurantId: 6,
+                price: "N$ 160",
+                description: "A South African street food of hollowed-out bread filled with curry, originally from Durban's Indian community.",
+                image: "https://images.unsplash.com/photo-1585937421612-70ca5d2d5c51?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "lunch",
+                cuisine: "south african"
+            },
+            {
+                id: 58,
+                name: "Ceviche",
+                restaurant: "Ocean Basket",
+                restaurantId: 5,
+                price: "N$ 180",
+                description: "Fresh raw fish cured in citrus juices, spiced with chili peppers, and served with onions and cilantro.",
+                image: "https://images.unsplash.com/photo-1578474849712-5d7dadd6d83d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "appetizer",
+                cuisine: "peruvian"
+            },
+            {
+                id: 59,
+                name: "Baklava",
+                restaurant: "Cafe Central",
+                restaurantId: 27,
+                price: "N$ 95",
+                description: "A rich, sweet dessert pastry made of layers of filo filled with chopped nuts and sweetened with syrup.",
+                image: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80",
+                type: "dessert",
+                cuisine: "middle eastern"
+            },
+            {
+                id: 60,
+                name: "Jollof Rice",
+                restaurant: "Safari Court",
+                restaurantId: 10,
+                price: "N$ 150",
+                description: "A West African one-pot rice dish cooked in a flavorful tomato and pepper sauce with spices.",
+                image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1981&q=80",
+                type: "dinner",
+                cuisine: "west african"
+            },
+            {
+                id: 61,
+                name: "Pho",
+                restaurant: "The Spice Route",
+                restaurantId: 25,
+                price: "N$ 165",
+                description: "A Vietnamese soup consisting of broth, rice noodles, herbs, and meat, typically beef or chicken.",
+                image: "https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80",
+                type: "lunch",
+                cuisine: "vietnamese"
+            },
+            {
+                id: 62,
+                name: "Moussaka",
+                restaurant: "Mediterraneo",
+                restaurantId: 30,
+                price: "N$ 195",
+                description: "A Greek eggplant-based dish with ground meat and béchamel sauce, similar to lasagna.",
+                image: "https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2080&q=80",
+                type: "dinner",
+                cuisine: "greek"
+            },
+            {
+                id: 63,
+                name: "Empanadas",
+                restaurant: "Namibia Grill",
+                restaurantId: 29,
+                price: "N$ 110",
+                description: "Baked or fried pastries filled with meat, cheese, or vegetables, popular throughout Latin America.",
+                image: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=1980&q=80",
+                type: "snack",
+                cuisine: "latin american"
+            },
+            {
+                id: 64,
+                name: "Pad Thai",
+                restaurant: "The Rooftop",
+                restaurantId: 8,
+                price: "N$ 175",
+                description: "Stir-fried rice noodles with eggs, tofu, shrimp, and a tangy tamarind sauce, garnished with peanuts.",
+                image: "https://images.unsplash.com/photo-1559315745-e1b33a271c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80",
+                type: "dinner",
+                cuisine: "thai"
+            },
+            {
+                id: 65,
+                name: "Goulash",
+                restaurant: "Alte Brücke",
+                restaurantId: 17,
+                price: "N$ 185",
+                description: "A Hungarian stew of meat and vegetables, seasoned with paprika and other spices.",
+                image: "https://images.unsplash.com/photo-1563379091339-03246963d96c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "dinner",
+                cuisine: "hungarian"
+            },
+            {
+                id: 66,
+                name: "Falafel",
+                restaurant: "NICE Restaurant",
+                restaurantId: 3,
+                price: "N$ 100",
+                description: "Deep-fried balls made from ground chickpeas or fava beans, served in pita bread with vegetables and tahini.",
+                image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "lunch",
+                cuisine: "middle eastern"
+            },
+            {
+                id: 67,
+                name: "Paella",
+                restaurant: "The Vineyard",
+                restaurantId: 13,
+                price: "N$ 240",
+                description: "A Spanish rice dish with saffron, vegetables, and a variety of meats or seafood.",
+                image: "https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&auto=format&fit=crop&w=2074&q=80",
+                type: "dinner",
+                cuisine: "spanish"
+            },
+            {
+                id: 68,
+                name: "Ramen",
+                restaurant: "The Sushi Bar",
+                restaurantId: 34,
+                price: "N$ 165",
+                description: "Japanese noodle soup with a flavorful broth, various toppings, and wheat noodles.",
+                image: "https://images.unsplash.com/photo-1563379091339-03246963d96c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "lunch",
+                cuisine: "japanese"
+            },
+            {
+                id: 69,
+                name: "Tagine",
+                restaurant: "La Marmite",
+                restaurantId: 7,
+                price: "N$ 195",
+                description: "A North African slow-cooked stew named after the earthenware pot it's cooked in.",
+                image: "https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+                type: "dinner",
+                cuisine: "moroccan"
+            },
+            {
+                id: 70,
+                name: "Dolmades",
+                restaurant: "Mediterraneo",
+                restaurantId: 30,
+                price: "N$ 120",
+                description: "Grape leaves stuffed with rice, pine nuts, and herbs, served with lemon wedges.",
+                image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?ixlib=rb-4.0.3&auto=format&fit=crop&w=2074&q=80",
+                type: "appetizer",
+                cuisine: "greek"
+            },
+            {
+                id: 71,
+                name: "Borscht",
+                restaurant: "Cafe Central",
+                restaurantId: 27,
+                price: "N$ 110",
+                description: "A vibrant Eastern European beet soup, often served with a dollop of sour cream.",
+                image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "lunch",
+                cuisine: "russian"
+            },
+            {
+                id: 72,
+                name: "Kimchi",
+                restaurant: "The Spice Route",
+                restaurantId: 25,
+                price: "N$ 85",
+                description: "Traditional Korean fermented vegetables, most commonly napa cabbage and Korean radishes.",
+                image: "https://images.unsplash.com/photo-1584276433287-72354d9112e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "side",
+                cuisine: "korean"
+            },
+            {
+                id: 73,
+                name: "Fish and Chips",
+                restaurant: "The Fisherman's Wharf",
+                restaurantId: 23,
+                price: "N$ 155",
+                description: "A British classic of beer-battered fish served with thick-cut fries and tartar sauce.",
+                image: "https://images.unsplash.com/photo-1578474849712-5d7dadd6d83d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "lunch",
+                cuisine: "british"
+            },
+            {
+                id: 74,
+                name: "Tacos al Pastor",
+                restaurant: "Namibia Grill",
+                restaurantId: 29,
+                price: "N$ 130",
+                description: "Mexican tacos filled with spit-grilled pork, pineapple, onions, and cilantro.",
+                image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1981&q=80",
+                type: "dinner",
+                cuisine: "mexican"
+            },
+            {
+                id: 75,
+                name: "Chicken Tikka Masala",
+                restaurant: "The Curry House",
+                restaurantId: 35,
+                price: "N$ 185",
+                description: "Grilled chunks of chicken in a creamy, spiced tomato sauce, served with basmati rice.",
+                image: "https://images.unsplash.com/photo-1585937421612-70ca5d2d5c51?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "dinner",
+                cuisine: "indian"
+            },
+            {
+                id: 76,
+                name: "Couscous",
+                restaurant: "La Marmite",
+                restaurantId: 7,
+                price: "N$ 145",
+                description: "Steamed semolina grains served with vegetables and meat in a flavorful broth.",
+                image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2080&q=80",
+                type: "dinner",
+                cuisine: "north african"
+            },
+            {
+                id: 77,
+                name: "Bao Buns",
+                restaurant: "The Sushi Bar",
+                restaurantId: 34,
+                price: "N$ 125",
+                description: "Soft, fluffy steamed buns filled with various ingredients like pork belly, chicken, or vegetables.",
+                image: "https://images.unsplash.com/photo-1563379091339-03246963d96c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "lunch",
+                cuisine: "chinese"
+            },
+            {
+                id: 78,
+                name: "Pierogi",
+                restaurant: "Cafe Mozart",
+                restaurantId: 33,
+                price: "N$ 135",
+                description: "Polish dumplings filled with various ingredients like potato, cheese, meat, or fruit.",
+                image: "https://images.unsplash.com/photo-1559315745-e1b33a271c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80",
+                type: "dinner",
+                cuisine: "polish"
+            },
+            {
+                id: 79,
+                name: "Laksa",
+                restaurant: "The Spice Route",
+                restaurantId: 25,
+                price: "N$ 170",
+                description: "A spicy noodle soup from Southeast Asia, with a coconut milk base and various toppings.",
+                image: "https://images.unsplash.com/photo-1563379091339-03246963d96c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                type: "lunch",
+                cuisine: "malaysian"
+            },
+            {
+                id: 80,
+                name: "Churros",
+                restaurant: "The Garden Cafe",
+                restaurantId: 20,
+                price: "N$ 75",
+                description: "Spanish fried-dough pastries, dusted with sugar and served with chocolate dipping sauce.",
+                image: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80",
+                type: "dessert",
+                cuisine: "spanish"
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const mealsContainer = document.getElementById('meals-container');
+            const mealTypeFilter = document.getElementById('meal-type');
+            const cuisineFilter = document.getElementById('cuisine');
+            const priceFilter = document.getElementById('price');
+            const backToTopButton = document.getElementById('backToTop');
+
+            // Store scroll position when leaving page
+            window.addEventListener('beforeunload', function() {
+                sessionStorage.setItem('mealsScrollPosition', window.pageYOffset);
+            });
+
+            // Restore scroll position when returning to page
+            window.addEventListener('load', function() {
+                const scrollPosition = sessionStorage.getItem('mealsScrollPosition');
+                if (scrollPosition) {
+                    window.scrollTo(0, parseInt(scrollPosition));
+                }
+            });
+
+            // Render meals
+            function renderMeals(mealsToRender) {
+                mealsContainer.innerHTML = '';
+                
+                mealsToRender.forEach(meal => {
+                    const mealCard = document.createElement('div');
+                    mealCard.className = 'meal-card';
+                    mealCard.innerHTML = `
+                        <img src="${meal.image}" alt="${meal.name}">
+                        <div class="meal-content">
+                            <div class="meal-header">
+                                <div class="meal-name">${meal.name}</div>
+                                <div class="meal-price">${meal.price}</div>
+                            </div>
+                            <div class="meal-restaurant">${meal.restaurant}</div>
+                            <p class="meal-description">${meal.description}</p>
+                            <div class="meal-actions">
+                                <button class="btn btn-primary view-restaurant" data-restaurant-id="${meal.restaurantId}">View Restaurant</button>
+                            </div>
+                        </div>
+                    `;
+                    mealsContainer.appendChild(mealCard);
+                });
+
+                // Add event listeners to view restaurant buttons
+                document.querySelectorAll('.view-restaurant').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const restaurantId = this.getAttribute('data-restaurant-id');
+                        // Store current scroll position
+                        sessionStorage.setItem('mealsScrollPosition', window.pageYOffset);
+                        // Redirect to listings page with restaurant ID
+                        window.location.href = `listings.html?restaurant=${restaurantId}`;
+                    });
+                });
+            }
+
+            // Initial render
+            renderMeals(meals);
+
+            // Filter functionality
+            function applyFilters() {
+                const typeFilter = mealTypeFilter.value;
+                const cuisineFilterValue = cuisineFilter.value;
+                const priceFilterValue = priceFilter.value;
+                
+                const filteredMeals = meals.filter(meal => {
+                    let show = true;
+                    
+                    // Apply type filter
+                    if (typeFilter && meal.type !== typeFilter) {
+                        show = false;
+                    }
+                    
+                    // Apply cuisine filter
+                    if (cuisineFilterValue && meal.cuisine !== cuisineFilterValue) {
+                        show = false;
+                    }
+                    
+                    // Apply price filter (simplified)
+                    if (priceFilterValue) {
+                        const price = parseInt(meal.price.replace('N$ ', ''));
+                        if (priceFilterValue === '$' && price > 100) show = false;
+                        if (priceFilterValue === '$$' && (price < 100 || price > 250)) show = false;
+                        if (priceFilterValue === '$$$' && (price < 250 || price > 500)) show = false;
+                        if (priceFilterValue === '$$$$' && price < 500) show = false;
+                    }
+                    
+                    return show;
+                });
+                
+                renderMeals(filteredMeals);
+            }
+
+            mealTypeFilter.addEventListener('change', applyFilters);
+            cuisineFilter.addEventListener('change', applyFilters);
+            priceFilter.addEventListener('change', applyFilters);
+
+            // Back to top button
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.add('visible');
+                } else {
+                    backToTopButton.classList.remove('visible');
+                }
+            });
+
+            backToTopButton.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Modal functionality for about and contact
+            const aboutModal = document.createElement('div');
+            aboutModal.className = 'modal';
+            aboutModal.id = 'about-modal';
+            aboutModal.innerHTML = `
+                <div class="modal-content">
+                    <span class="close-modal">&times;</span>
+                    <h2>About Where to Eat Namibia</h2>
+                    <p>Where to Eat Namibia is the definitive guide to restaurants, cafes, and eateries in Windhoek, Namibia. Our platform empowers users to discover, search, filter, and review dining establishments while featuring dynamic sections.</p>
+                    <p>We're passionate about connecting food enthusiasts with the best culinary experiences in Windhoek.</p>
+                </div>
+            `;
+            document.body.appendChild(aboutModal);
+
+            const contactModal = document.createElement('div');
+            contactModal.className = 'modal';
+            contactModal.id = 'contact-modal';
+            contactModal.innerHTML = `
+                <div class="modal-content">
+                    <span class="close-modal">&times;</span>
+                    <h2>Contact Us</h2>
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="contact-name">Your Name</label>
+                            <input type="text" id="contact-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Your Email</label>
+                            <input type="email" id="contact-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            `;
+            document.body.appendChild(contactModal);
+
+            const aboutLinks = document.querySelectorAll('#about-link, #about-link-footer');
+            const contactLinks = document.querySelectorAll('#contact-link, #contact-link-footer');
+            const closeButtons = document.querySelectorAll('.close-modal');
+
+            // Open modals
+            aboutLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    aboutModal.style.display = 'flex';
+                });
+            });
+
+            contactLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    contactModal.style.display = 'flex';
+                });
+            });
+
+            // Close modals
+            closeButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    aboutModal.style.display = 'none';
+                    contactModal.style.display = 'none';
+                });
+            });
+
+            // Close modal when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === aboutModal) {
+                    aboutModal.style.display = 'none';
+                }
+                if (e.target === contactModal) {
+                    contactModal.style.display = 'none';
+                }
+            });
+
+            // Contact form submission
+            document.getElementById('contact-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for your message! We will get back to you soon.');
+                contactModal.style.display = 'none';
+                e.target.reset();
+            });
+        });
+    </script>
+</body>
+</html>
